@@ -36,12 +36,16 @@ export default defineConfig({
     format: 'es',
   },
   logLevel: 'info',
+  // Allow top-level await in the SSR/server bundle
+  build: {
+    target: 'esnext',
+  },
   plugins: [
     nextPublicProcessEnv(),
     restartEnvFileChange(),
     reactRouterHonoServer({
       serverEntryPoint: './__create/index.ts',
-      runtime: 'node',
+      runtime: 'aws-lambda',
     }),
     babel({
       include: ['src/**/*.{js,jsx,ts,tsx}'], // or RegExp: /src\/.*\.[tj]sx?$/
