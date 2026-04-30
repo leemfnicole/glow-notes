@@ -98,7 +98,7 @@ export default function ProfilePage() {
       <div className="fade-in" style={{ maxWidth: 640 }}>
         {/* Header */}
         <div style={{ marginBottom: 28 }}>
-          <h1 className="serif" style={{ fontSize: 38, fontWeight: 600, letterSpacing: '-0.02em', margin: 0 }}>Profile</h1>
+          <h1 className="serif page-title" style={{ fontSize: 38, fontWeight: 600, letterSpacing: '-0.02em', margin: 0 }}>Profile</h1>
         </div>
 
         {/* Avatar + info */}

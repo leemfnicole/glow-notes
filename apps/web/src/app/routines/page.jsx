@@ -164,7 +164,7 @@ export default function RoutinesPage() {
     <NavLayout>
       <div className="fade-in" style={{ maxWidth: 720 }}>
         {/* Header */}
-        <h1 className="serif" style={{ fontSize: 38, fontWeight: 600, letterSpacing: '-0.02em', margin: 0 }}>My Routines</h1>
+        <h1 className="serif page-title" style={{ fontSize: 38, fontWeight: 600, letterSpacing: '-0.02em', margin: 0 }}>My Routines</h1>
         <p style={{ color: 'var(--ink-mute)', marginTop: 8, marginBottom: 22, fontSize: 14 }}>
           Track your daily steps. Tap to check off as you go.
         </p>

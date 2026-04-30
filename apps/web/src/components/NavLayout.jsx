@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router';
 
 const NAV_ITEMS = [
@@ -11,6 +12,51 @@ const NAV_ITEMS = [
 
 export default function NavLayout({ children }) {
   const { pathname } = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const navLinks = (onClick) => NAV_ITEMS.map(({ to, label, icon: Icon }) => {
+    const active = to === '/' ? pathname === '/' : pathname.startsWith(to);
+    return (
+      <Link
+        key={to}
+        to={to}
+        onClick={onClick}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 10,
+          padding: '10px 12px',
+          borderRadius: 12,
+          textDecoration: 'none',
+          fontSize: 14,
+          fontWeight: active ? 600 : 500,
+          color: active ? '#4a0a18' : 'var(--ink-mute)',
+          backgroundColor: active ? 'var(--cream)' : 'transparent',
+          transition: 'background .15s ease, color .15s ease',
+          userSelect: 'none',
+        }}
+        onMouseEnter={e => {
+          if (!active) {
+            e.currentTarget.style.color = 'var(--ink)';
+            e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.04)';
+          }
+        }}
+        onMouseLeave={e => {
+          if (!active) {
+            e.currentTarget.style.color = 'var(--ink-mute)';
+            e.currentTarget.style.backgroundColor = 'transparent';
+          }
+        }}
+      >
+        <Icon
+          size={18}
+          stroke={active ? 2 : 1.6}
+          color={active ? '#4a0a18' : 'currentColor'}
+        />
+        {label}
+      </Link>
+    );
+  });
 
   return (
     <div className="aurora" style={{
@@ -21,8 +67,8 @@ export default function NavLayout({ children }) {
       overflow: 'hidden',
       fontFamily: "'Geist', ui-sans-serif, system-ui, sans-serif",
     }}>
-      {/* Sidebar */}
-      <nav style={{
+      {/* Desktop Sidebar */}
+      <nav className="nav-desktop" style={{
         width: 240,
         flexShrink: 0,
         background: 'rgba(0,0,0,0.22)',
@@ -52,48 +98,7 @@ export default function NavLayout({ children }) {
 
         {/* Nav links */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-          {NAV_ITEMS.map(({ to, label, icon: Icon }) => {
-            const active = to === '/' ? pathname === '/' : pathname.startsWith(to);
-            return (
-              <Link
-                key={to}
-                to={to}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 10,
-                  padding: '10px 12px',
-                  borderRadius: 12,
-                  textDecoration: 'none',
-                  fontSize: 14,
-                  fontWeight: active ? 600 : 500,
-                  color: active ? '#4a0a18' : 'var(--ink-mute)',
-                  backgroundColor: active ? 'var(--cream)' : 'transparent',
-                  transition: 'background .15s ease, color .15s ease',
-                  userSelect: 'none',
-                }}
-                onMouseEnter={e => {
-                  if (!active) {
-                    e.currentTarget.style.color = 'var(--ink)';
-                    e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.04)';
-                  }
-                }}
-                onMouseLeave={e => {
-                  if (!active) {
-                    e.currentTarget.style.color = 'var(--ink-mute)';
-                    e.currentTarget.style.backgroundColor = 'transparent';
-                  }
-                }}
-              >
-                <Icon
-                  size={18}
-                  stroke={active ? 2 : 1.6}
-                  color={active ? '#4a0a18' : 'currentColor'}
-                />
-                {label}
-              </Link>
-            );
-          })}
+          {navLinks(undefined)}
         </div>
 
         <div style={{ flex: 1 }} />
@@ -112,8 +117,103 @@ export default function NavLayout({ children }) {
         </div>
       </nav>
 
+      {/* Mobile top bar */}
+      <div className="nav-mobile-bar" style={{
+        display: 'none',
+        position: 'fixed',
+        top: 0, left: 0, right: 0,
+        height: 56,
+        background: 'rgba(42,6,16,0.92)',
+        backdropFilter: 'blur(16px)',
+        borderBottom: '1px solid var(--line)',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        padding: '0 16px',
+        zIndex: 100,
+      }}>
+        <Wordmark />
+        <button
+          onClick={() => setMenuOpen(true)}
+          style={{
+            background: 'none',
+            border: 'none',
+            color: 'var(--ink)',
+            cursor: 'pointer',
+            padding: 6,
+            display: 'flex',
+            alignItems: 'center',
+          }}
+          aria-label="Open menu"
+        >
+          <HamburgerIcon />
+        </button>
+      </div>
+
+      {/* Mobile drawer overlay */}
+      {menuOpen && (
+        <div
+          style={{
+            position: 'fixed', inset: 0,
+            background: 'rgba(0,0,0,0.55)',
+            zIndex: 200,
+          }}
+          onClick={() => setMenuOpen(false)}
+        />
+      )}
+
+      {/* Mobile drawer panel */}
+      <div className="nav-mobile-drawer" style={{
+        position: 'fixed',
+        top: 0, left: 0, bottom: 0,
+        width: 260,
+        background: 'rgba(42,6,16,0.97)',
+        backdropFilter: 'blur(24px)',
+        borderRight: '1px solid var(--line)',
+        padding: '22px 14px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 4,
+        zIndex: 300,
+        transform: menuOpen ? 'translateX(0)' : 'translateX(-100%)',
+        transition: 'transform .25s cubic-bezier(.4,0,.2,1)',
+      }}>
+        {/* Drawer header */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 8px 22px' }}>
+          <Wordmark />
+          <button
+            onClick={() => setMenuOpen(false)}
+            style={{
+              background: 'none', border: 'none',
+              color: 'var(--ink-mute)', cursor: 'pointer', padding: 4,
+            }}
+            aria-label="Close menu"
+          >
+            <CloseIcon />
+          </button>
+        </div>
+
+        {/* Drawer nav links */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          {navLinks(() => setMenuOpen(false))}
+        </div>
+
+        <div style={{ flex: 1 }} />
+
+        <div style={{
+          padding: '12px 4px 0',
+          borderTop: '1px solid var(--line)',
+          fontFamily: "'Geist Mono', monospace",
+          fontSize: 9,
+          letterSpacing: '0.18em',
+          textTransform: 'uppercase',
+          color: 'var(--ink-faint)',
+        }}>
+          POWERED BY CLAUDE
+        </div>
+      </div>
+
       {/* Main content */}
-      <main style={{
+      <main className="main-content" style={{
         flex: 1,
         overflowY: 'auto',
         padding: '36px 44px',
@@ -157,7 +257,7 @@ function Wordmark() {
   );
 }
 
-/* ─── Inline icon components ───────────────────────────────── */
+/* ─── Icon components ──────────────────────────────────────── */
 function SvgIcon({ size, stroke, children }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
@@ -183,4 +283,21 @@ function WishlistIcon({ size, stroke }) {
 }
 function ProfileIcon({ size, stroke }) {
   return <SvgIcon size={size} stroke={stroke}><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></SvgIcon>;
+}
+function HamburgerIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+      <line x1="3" y1="7" x2="21" y2="7"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="17" x2="21" y2="17"/>
+    </svg>
+  );
+}
+function CloseIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+      <line x1="18" y1="6" x2="6" y2="18"/>
+      <line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  );
 }

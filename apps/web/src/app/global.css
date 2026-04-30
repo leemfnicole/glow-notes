@@ -546,3 +546,46 @@ body {
 .model-bar-indeterminate { width: 40%; animation: indeterminate 1.2s ease-in-out infinite; }
 @keyframes indeterminate { 0% { margin-left: -40%; } 100% { margin-left: 100%; } }
 .model-pct { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--ink-faint); width: 32px; text-align: right; }
+
+/* ═══════════════════════════════════════════════════════════ */
+/*  RESPONSIVE — MOBILE (≤ 768px)                              */
+/* ═══════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  /* Hide desktop sidebar, show mobile top bar */
+  .nav-desktop { display: none !important; }
+  .nav-mobile-bar { display: flex !important; }
+
+  /* Page headings: scale down from 38px */
+  .page-title { font-size: 26px !important; }
+
+  /* Main content: account for fixed top bar + tighter padding */
+  .main-content {
+    padding: 76px 16px 24px !important;
+  }
+
+  /* Typography scale-down */
+  .h1 { font-size: 26px !important; }
+
+  /* Home page grids: stack to single column */
+  .grid-home-top  { grid-template-columns: 1fr !important; }
+  .grid-home-quick { grid-template-columns: 1fr 1fr !important; }
+
+  /* Stash: 2-col grid on mobile */
+  .grid-stash { grid-template-columns: repeat(2, 1fr) !important; }
+
+  /* Chat: tighter horizontal padding */
+  .chat-root { height: calc(100vh - 56px); margin-top: 56px; }
+  .chat-header { padding: 14px 16px 12px !important; }
+  .chat-messages { padding: 16px !important; }
+  .chat-footer { padding: 10px 16px 14px !important; }
+
+  /* Suggestion chips: allow wrapping without overflow */
+  .suggestions { margin-left: 0 !important; }
+}
+
+@media (max-width: 480px) {
+  /* Single-column stash on very small screens */
+  .grid-stash { grid-template-columns: 1fr !important; }
+  .grid-home-quick { grid-template-columns: 1fr !important; }
+}

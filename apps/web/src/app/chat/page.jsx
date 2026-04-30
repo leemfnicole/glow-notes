@@ -966,6 +966,17 @@ export default function ChatPage() {
           border-radius: 10px;
           object-fit: cover;
         }
+
+        @media (max-width: 768px) {
+          /* On mobile, main-content has top padding for the nav bar — reset it for chat */
+          .main-content { padding: 0 !important; }
+          .chat-root { height: calc(100vh - 56px) !important; margin-top: 56px; }
+          .chat-header { padding: 12px 14px 10px !important; }
+          .chat-messages { padding: 12px 14px !important; }
+          .chat-footer { padding: 8px 14px 12px !important; }
+          .suggestions { margin-left: 0 !important; }
+          .bubble { max-width: 85vw; }
+        }
       `}</style>
     </div>
     </NavLayout>

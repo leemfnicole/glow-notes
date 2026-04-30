@@ -64,7 +64,7 @@ export default function HomePage() {
       <div className="fade-in" style={{ maxWidth: 880 }}>
         {/* Date + greeting */}
         <div className="eyebrow" style={{ marginBottom: 6 }}>{dayStr}</div>
-        <h1 className="serif" style={{
+        <h1 className="serif page-title" style={{
           fontSize: 38, fontWeight: 600, lineHeight: 1.05,
           letterSpacing: '-0.02em', margin: 0,
           display: 'flex', alignItems: 'center', gap: 10,
@@ -77,7 +77,7 @@ export default function HomePage() {
         </p>
 
         {/* Row 1: Glow Index + Streak */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 1.4fr', gap: 18, marginBottom: 18 }}>
+        <div className="grid-home-top" style={{ display: 'grid', gridTemplateColumns: '1.1fr 1.4fr', gap: 18, marginBottom: 18 }}>
           <GlowIndexCard score={78} delta={+3} />
           <StreakCard todayIdx={todayIdx} streakCount={streakCount} streakDays={streakDays} />
         </div>
@@ -86,7 +86,7 @@ export default function HomePage() {
         <TodaysFocusCard products={products} />
 
         {/* Quick access */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 18 }}>
+        <div className="grid-home-quick" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 18 }}>
           <QuickCard to="/chat"     icon={<ChatIcon />}     title="Skin Concierge"  sub="Chat with your AI advisor" />
           <QuickCard to="/stash"    icon={<StashIcon />}    title="My Stash"        sub={products.length > 0 ? `${products.length} products tracked` : 'Track your products'} />
           <QuickCard to="/wishlist" icon={<WishlistIcon />} title="Wishlist"        sub="Products to try" />

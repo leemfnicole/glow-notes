@@ -182,7 +182,7 @@ export default function StashPage() {
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 22 }}>
           <div>
-            <h1 className="serif" style={{ fontSize: 38, fontWeight: 600, letterSpacing: '-0.02em', margin: 0 }}>My Stash</h1>
+            <h1 className="serif page-title" style={{ fontSize: 38, fontWeight: 600, letterSpacing: '-0.02em', margin: 0 }}>My Stash</h1>
             <p style={{ color: 'var(--ink-mute)', marginTop: 8, marginBottom: 0, fontSize: 14 }}>
               {products.length} product{products.length !== 1 ? 's' : ''} tracked
             </p>
@@ -205,7 +205,7 @@ export default function StashPage() {
             </button>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
+          <div className="grid-stash" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
             {products.map(p => (
               <ProductCard key={p.id} product={p} onDelete={deleteProduct} onShare={shareProduct} />
             ))}
